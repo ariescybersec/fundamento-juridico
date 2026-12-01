@@ -1,6 +1,8 @@
 ---
 const current = Astro.url.pathname;
 
+import ChristmasBanner from './ChristmasBanner.astro';
+
 // Creamos la nueva estructura de navegación
 const navItems = [
   { href: '/', label: 'Inicio' },
@@ -70,6 +72,8 @@ const categorias = [
     <a href="/#newsletter" class="fj-btn fj-btn-gold">Suscríbete Gratis</a>
   </nav>
 </header>
+
+<ChristmasBanner /> 
 
 <script>
   const toggle = document.getElementById('menu-toggle')!;

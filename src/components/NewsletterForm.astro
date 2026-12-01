@@ -22,6 +22,8 @@ const { compact = false } = Astro.props;
       <span>Acepto la <a href="/privacidad">política de privacidad</a> (Ley 29733)</span>
     </label>
 
+      <!-- Campo trampa para bots -->
+    <input type="text" name="website" style="display:none !important;" tabindex="-1" autocomplete="off" />
     <button type="submit" class="fj-btn fj-btn-gold">Suscribirme</button>
     <p class="fj-newsletter-msg" role="status" aria-live="polite"></p>
   </form>

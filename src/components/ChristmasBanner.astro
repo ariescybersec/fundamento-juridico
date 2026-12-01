@@ -1,0 +1,50 @@
+---
+// Si quieres desactivarlo en enero, simplemente cambia esto a false.
+const showBanner = true; 
+---
+{showBanner && (
+  <div class="fj-christmas-banner">
+    <span class="fj-snow">❄️</span>
+    <span>¡Feliz Navidad y Próspero Año Nuevo les desea Fundamento Jurídico!</span>
+    <span class="fj-snow">❄️</span>
+  </div>
+)}
+
+<style>
+  .fj-christmas-banner {
+    background: linear-gradient(90deg, #0f5132 0%, #146c43 50%, #0f5132 100%); /* Verde navideño */
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid var(--fj-gold); /* Detalle dorado de tu marca */
+    position: relative;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .fj-snow {
+    font-size: 16px;
+    animation: snowPulse 2s infinite alternate;
+  }
+
+  /* Pequeña animación para que las estrellitas de nieve brillen */
+  @keyframes snowPulse {
+    0% { opacity: 0.7; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+
+  @media (max-width: 768px) {
+    .fj-christmas-banner {
+      font-size: 12px;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+  }
+</style>

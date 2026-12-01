@@ -1,50 +1,269 @@
 ---
-// Si quieres desactivarlo en enero, simplemente cambia esto a false.
 const showBanner = true; 
 ---
 {showBanner && (
-  <div class="fj-christmas-banner">
-    <span class="fj-snow">❄️</span>
-    <span>¡Feliz Navidad y Próspero Año Nuevo les desea Fundamento Jurídico!</span>
-    <span class="fj-snow">❄️</span>
+  <div class="fj-xmas-banner">
+    <!-- Efecto de nieve cayendo -->
+    <div class="fj-snowfall">
+      <div class="fj-snow"></div><div class="fj-snow"></div><div class="fj-snow"></div><div class="fj-snow"></div><div class="fj-snow"></div>
+      <div class="fj-snow"></div><div class="fj-snow"></div><div class="fj-snow"></div><div class="fj-snow"></div><div class="fj-snow"></div>
+    </div>
+
+    <!-- Decoración izquierda (Corona navideña detallada) -->
+    <div class="fj-xmas-decor-left">
+      <svg viewBox="0 0 120 120" class="fj-wreath">
+        <!-- Hojas de pino -->
+        <path d="M60 15 C35 15, 15 35, 15 60 C15 85, 35 105, 60 105 C85 105, 105 85, 105 60 C105 35, 85 15, 60 15 Z" fill="none" stroke="#14532d" stroke-width="14"/>
+        <path d="M60 20 C40 20, 20 40, 20 60 C20 80, 40 100, 60 100 C80 100, 100 80, 100 60 C100 40, 80 20, 60 20 Z" fill="none" stroke="#166534" stroke-width="8"/>
+        <!-- Bayas rojas -->
+        <circle cx="25" cy="60" r="6" fill="#991b1b" />
+        <circle cx="95" cy="60" r="6" fill="#991b1b" />
+        <circle cx="60" cy="25" r="6" fill="#991b1b" />
+        <circle cx="60" cy="95" r="6" fill="#991b1b" />
+        <!-- Lazo dorado -->
+        <path d="M50 110 Q60 90 70 110 Q60 115 50 110 Z" fill="#d4af37" />
+        <path d="M40 115 Q50 100 60 115 Q50 125 40 115 Z" fill="#b48c1d" />
+        <path d="M80 115 Q70 100 60 115 Q70 125 80 115 Z" fill="#b48c1d" />
+      </svg>
+    </div>
+
+    <!-- Contenido central -->
+    <div class="fj-xmas-content">
+      <div class="fj-xmas-text-wrapper">
+        <div class="fj-text-line1">Feliz</div>
+        <div class="fj-text-line2">Navidad</div>
+        <div class="fj-text-ampersand">& Feliz</div>
+        <div class="fj-text-line3"><span class="fj-green">Año</span> <span class="fj-red">Nuevo</span></div>
+      </div>
+      <p class="fj-xmas-subtitle">Que esta Navidad traiga paz a sus hogares y el Año Nuevo les depare grandes éxitos profesionales y personales.</p>
+      <p class="fj-xmas-subtitle">Les desea todo el equipo de Fundamento Jurídico.</p>
+    </div>
+
+    <!-- Decoración derecha (Esferas 3D y estrella) -->
+    <div class="fj-xmas-decor-right">
+      <div class="fj-star">
+        <svg viewBox="0 0 24 24" fill="#d4af37"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <!-- Esfera 1 -->
+      <div class="fj-ornament fj-ornament-1">
+        <div class="fj-cap"></div>
+        <div class="fj-shine"></div>
+      </div>
+      <!-- Esfera 2 -->
+      <div class="fj-ornament fj-ornament-2">
+        <div class="fj-cap"></div>
+        <div class="fj-shine"></div>
+      </div>
+    </div>
   </div>
 )}
 
 <style>
-  .fj-christmas-banner {
-    background: linear-gradient(90deg, #0f5132 0%, #146c43 50%, #0f5132 100%); /* Verde navideño */
-    color: #ffffff;
-    text-align: center;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
+  .fj-xmas-banner {
+    background: radial-gradient(circle at center, #fffdf8 0%, #fdf5e6 100%);
+    padding: 30px 16px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 12px;
-    border-bottom: 2px solid var(--fj-gold); /* Detalle dorado de tu marca */
+    justify-content: center;
+    gap: 30px;
     position: relative;
-    z-index: 999;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    border-bottom: 2px solid #d4af37;
+    box-shadow: inset 0 -10px 20px rgba(212, 175, 55, 0.05);
+    font-family: 'Inter', sans-serif;
   }
 
+  /* Tipografía Central */
+  .fj-xmas-text-wrapper {
+    text-align: center;
+    margin-bottom: 16px;
+    font-family: 'Playfair Display', serif;
+    line-height: 0.95;
+  }
+  .fj-text-line1 {
+    font-size: 26px;
+    color: #b91c1c;
+    font-weight: 700;
+    margin-bottom: -4px;
+  }
+  .fj-text-line2 {
+    font-size: 38px;
+    color: #b91c1c;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+  .fj-text-ampersand {
+    font-size: 18px;
+    color: #166534;
+    font-weight: 700;
+    margin: 6px 0;
+    font-style: italic;
+  }
+  .fj-text-line3 {
+    font-size: 34px;
+    font-weight: 700;
+  }
+  .fj-green { color: #166534; }
+  .fj-red { color: #b91c1c; }
+
+  .fj-xmas-subtitle {
+    font-size: 13px;
+    color: #5c4d3c;
+    max-width: 400px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* Botón */
+  .fj-xmas-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    border: 2px solid #d4af37;
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.3);
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    width: fit-content;
+  }
+  .fj-xmas-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(185, 28, 28, 0.4);
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  }
+
+  /* Decoraciones Laterales */
+  .fj-xmas-decor-left, .fj-xmas-decor-right {
+    display: none;
+    position: relative;
+  }
+  
+  .fj-wreath {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    animation: sway 6s ease-in-out infinite;
+  }
+
+  /* Esferas 3D */
+  .fj-ornament {
+    position: absolute;
+    border-radius: 50%;
+    box-shadow: inset -8px -8px 15px rgba(0,0,0,0.4), inset 5px 5px 15px rgba(255,255,255,0.3), 0 10px 15px rgba(0,0,0,0.2);
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .fj-ornament-1 {
+    width: 65px; height: 65px;
+    background: radial-gradient(circle at 30% 30%, #ef4444, #7f1d1d);
+    top: 10px; right: 40px;
+    z-index: 2;
+  }
+  .fj-ornament-2 {
+    width: 90px; height: 90px;
+    background: radial-gradient(circle at 30% 30%, #ef4444, #450a0a);
+    bottom: -10px; right: -10px;
+    z-index: 1;
+    animation-delay: -2s;
+  }
+  .fj-cap {
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 18px; height: 10px;
+    background: linear-gradient(to bottom, #fcd34d, #b45309);
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .fj-cap::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 12px;
+    background: #d4af37;
+  }
+  .fj-shine {
+    position: absolute;
+    top: 15%; left: 20%;
+    width: 25%; height: 25%;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    filter: blur(2px);
+    transform: rotate(-30deg);
+  }
+
+  /* Estrella */
+  .fj-star {
+    position: absolute;
+    top: -20px; right: -30px;
+    width: 40px; height: 40px;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+    animation: twinkle 3s linear infinite alternate;
+  }
+
+  /* Nieve Cayendo */
+  .fj-snowfall {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
   .fj-snow {
-    font-size: 16px;
-    animation: snowPulse 2s infinite alternate;
+    position: absolute;
+    top: -10px;
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(1px);
+    animation: fall linear infinite;
+  }
+  /* Posiciones y tiempos aleatorios para la nieve */
+  .fj-snow:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; }
+  .fj-snow:nth-child(2) { left: 20%; animation-duration: 7s; animation-delay: 1s; }
+  .fj-snow:nth-child(3) { left: 30%; animation-duration: 6s; animation-delay: 2s; }
+  .fj-snow:nth-child(4) { left: 45%; animation-duration: 8s; animation-delay: 0.5s; }
+  .fj-snow:nth-child(5) { left: 55%; animation-duration: 5s; animation-delay: 1.5s; }
+  .fj-snow:nth-child(6) { left: 65%; animation-duration: 7s; animation-delay: 0s; }
+  .fj-snow:nth-child(7) { left: 75%; animation-duration: 6s; animation-delay: 2.5s; }
+  .fj-snow:nth-child(8) { left: 85%; animation-duration: 9s; animation-delay: 1s; }
+  .fj-snow:nth-child(9) { left: 95%; animation-duration: 6s; animation-delay: 0.2s; }
+  .fj-snow:nth-child(10) { left: 50%; animation-duration: 7s; animation-delay: 3s; }
+
+  /* Animaciones */
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  @keyframes twinkle {
+    0% { transform: scale(0.9) rotate(0deg); opacity: 0.8; }
+    100% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(250px) translateX(20px); opacity: 0; }
   }
 
-  /* Pequeña animación para que las estrellitas de nieve brillen */
-  @keyframes snowPulse {
-    0% { opacity: 0.7; transform: scale(0.9); }
-    100% { opacity: 1; transform: scale(1.1); }
-  }
-
-  @media (max-width: 768px) {
-    .fj-christmas-banner {
-      font-size: 12px;
-      padding: 8px 12px;
-      gap: 8px;
-    }
+  /* Mostrar decoraciones en pantallas grandes */
+  @media (min-width: 900px) {
+    .fj-xmas-banner { padding: 40px 60px; }
+    .fj-xmas-decor-left { display: block; }
+    .fj-xmas-decor-right { display: block; width: 140px; height: 140px; }
+    .fj-text-line1 { font-size: 32px; }
+    .fj-text-line2 { font-size: 48px; }
+    .fj-text-line3 { font-size: 42px; }
+    .fj-xmas-subtitle { font-size: 14px; max-width: 500px; }
+    .fj-wreath { width: 140px; height: 140px; }
   }
 </style>

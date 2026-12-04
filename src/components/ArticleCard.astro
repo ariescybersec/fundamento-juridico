@@ -11,12 +11,12 @@ const dateStr = date.toLocaleDateString('es-PE', { day: '2-digit', month: 'short
     <span class="fj-article-tag">{tag}</span>
   </div>
   <div class="fj-article-body">
-    <h3><a href={`/articulos/${articulo.slug}`}>{title}</a></h3>
+    <h3><a href={`/articulos/${articulo.id.replace('.md', '')}`}>{title}</a></h3>
     <p>{description}</p>
     <div class="fj-article-meta">
       <span>📅 {dateStr}</span>
       <span>⏱ {readingTime} min</span>
     </div>
-    <a href={`/articulos/${articulo.slug}`} class="fj-article-readmore">Leer más →</a>
+    <a href={`/articulos/${articulo.id.replace('.md', '')}`} class="fj-article-readmore">Leer más →</a>
   </div>
 </article>

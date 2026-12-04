@@ -1,18 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import ArticuloLayout from '../../layouts/ArticuloLayout.astro';
 
 export async function getStaticPaths() {
   const articulos = await getCollection('articulos');
-  return articulos.map(a => ({
-    params: { slug: a.slug },
+  return articulos.map((a: (typeof articulos)[number]) => ({
+    params: { slug: a.id.replace('.md', '') },
     props: { articulo: a },
   }));
 }
 
 const { articulo } = Astro.props;
-const { Content } = await articulo.render();
-const { title, description, date, tag, author, readingTime, cover } = articulo.data;
+const { Content } = await render(articulo);
+const { title, description, date, tag, author, readingTime, cover } = (articulo as {
+  data: {
+    title: string;
+    description: string;
+    date: Date;
+    tag: string;
+    author: string;
+    readingTime: number;
+    cover: string;
+  };
+}).data;
 
 const jsonLd = {
   '@context': 'https://schema.org',

@@ -2,12 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 const articulos = (await getCollection('articulos'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a: CollectionEntry<'articulos'>, b: CollectionEntry<'articulos'>) =>
+    b.data.date.valueOf() - a.data.date.valueOf()
+  );
 
-const tags = [...new Set(articulos.map(a => a.data.tag))];
+const tags = [...new Set(articulos.map((a: CollectionEntry<'articulos'>) => a.data.tag))];
 ---
 <BaseLayout title="Todos los artículos" description="Explora todos los artículos de Fundamento Jurídico.">
   <Header />
@@ -24,13 +26,13 @@ const tags = [...new Set(articulos.map(a => a.data.tag))];
         <button class="fj-filter-chip active" data-filter="all">Todos ({articulos.length})</button>
         {tags.map(tag => (
           <button class="fj-filter-chip" data-filter={tag}>
-            {tag} ({articulos.filter(a => a.data.tag === tag).length})
+            {tag} ({articulos.filter((a: CollectionEntry<'articulos'>) => a.data.tag === tag).length})
           </button>
         ))}
       </div>
 
       <div class="fj-recent-list" id="articles-list">
-        {articulos.map(a => {
+        {articulos.map((a: CollectionEntry<'articulos'>) => {
           const dateStr = a.data.date.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
           const tagClass: Record<string,string> = {
             'Derecho Penal': 'fj-tag-penal',

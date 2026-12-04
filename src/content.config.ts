@@ -11,6 +11,8 @@ const articulos = defineCollection({
     date: z.coerce.date(),
     tag: z.enum([
       'Derecho Penal',
+      'Derecho Civil',
+      'Derecho Administrativo',
       'Compliance',
       'Ciberseguridad',
       'IA & Tech',

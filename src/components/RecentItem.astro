@@ -12,7 +12,7 @@ const tagClass: Record<string, string> = {
   'Laboral': 'fj-tag-laboral',
 };
 ---
-<a href={`/articulos/${articulo.slug}`} class="fj-recent-item" data-tag={tag}>
+<a href={`/articulos/${articulo.id.replace('.md', '')}`} class="fj-recent-item" data-tag={tag}>
   <span class={`fj-recent-tag ${tagClass[tag]}`}>{tag}</span>
   <div class="fj-recent-content">
     <h4>{title}</h4>

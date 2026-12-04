@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 export async function getStaticPaths() {
-  const articulos = await getCollection('articulos');
+  const articulos: CollectionEntry<'articulos'>[] = await getCollection('articulos');
   const tags = [...new Set(articulos.map(a => a.data.tag))];
   return tags.map(tag => ({
     params: { tag },
@@ -41,7 +41,7 @@ const tagClass: Record<string,string> = {
         {articulos.map(a => {
           const dateStr = a.data.date.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
           return (
-            <a href={`/articulos/${a.slug}`} class="fj-recent-item">
+            <a href={`/articulos/${a.id.replace('.md', '')}`} class="fj-recent-item">
               <span class={`fj-recent-tag ${tagClass[a.data.tag]}`}>{a.data.tag}</span>
               <div class="fj-recent-content">
                 <h4>{a.data.title}</h4>
